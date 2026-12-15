@@ -1,5 +1,7 @@
-import unittest, asyncio
-from labcheck.runner import Scheduler, QueueFull
+import asyncio
+import unittest
+
+from labcheck.runner import QueueFull, Scheduler
 
 
 class RunnerTests(unittest.IsolatedAsyncioTestCase):

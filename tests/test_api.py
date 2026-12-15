@@ -1,9 +1,16 @@
-import asyncio, json, sqlite3, tempfile, unittest, secrets
+import asyncio
+import json
+import secrets
+import sqlite3
+import tempfile
+import unittest
 from pathlib import Path
+
 from fastapi.testclient import TestClient
+
+from labcheck.analysis import Context, Requirements
 from labcheck.api import create_app
-from labcheck.analysis import Requirements, Context
-from labcheck.domain import parse, assignments, Memory, Problem
+from labcheck.domain import Memory, Problem, assignments, parse
 from labcheck.store import Store
 
 
@@ -18,6 +25,7 @@ def fixture():
                 dict(role="teacher", id="t1", assignments=["numbers"]),
                 dict(role="teacher", id="t2", assignments=["words"]),
             ],
+            strict=True,
         )
     )
     return users, [{"Authorization": "Bearer " + k} for k in keys]

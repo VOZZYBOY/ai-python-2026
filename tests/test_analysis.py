@@ -1,15 +1,16 @@
 import unittest
-from pathlib import Path
 from dataclasses import replace
+from pathlib import Path
+
 from labcheck.analysis import (
-    JsonLines,
-    InMemory,
     AnalysisReport,
     Context,
+    InMemory,
+    JsonLines,
     Requirements,
-    registry,
-    config,
     analyze,
+    config,
+    registry,
 )
 from labcheck.domain import assignments
 
@@ -57,8 +58,8 @@ class Contract(unittest.TestCase):
         )
 
     def test_resource_and_error(self):
-        from unittest.mock import patch
         from io import StringIO
+        from unittest.mock import patch
 
         f = StringIO("bad")
         with patch.object(Path, "open", return_value=f), self.assertRaises(ValueError):
@@ -70,3 +71,12 @@ class Contract(unittest.TestCase):
 
         with self.assertRaises(RuntimeError):
             analyze("bad", self.s, self.c, {"bad": lambda: Requirements("bad", broken)})
+
+    def test_new_template(self):
+        assignment = replace(
+            self.c.assignment, template=(*self.c.assignment.template, "    total = 0")
+        )
+        ctx = Context(assignment, self.c.config)
+        r = analyze("template", self.s, ctx, registry())
+        self.assertEqual([x["start"] for x in r.similarity[0]["evidence"]], [1, 2, 3])
+        self.assertNotEqual(ctx.config_hash, self.c.config_hash)

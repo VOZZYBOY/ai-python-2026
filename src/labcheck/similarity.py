@@ -2,10 +2,11 @@
 
 import io
 import tokenize as tok
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from typing import Iterator, Iterable
+
 from .analysis import template_lines
-from .domain import Submission, Assignment
+from .domain import Assignment, Submission
 
 
 @dataclass

@@ -1,10 +1,11 @@
 import json
 import unittest
-from pathlib import Path
 from dataclasses import replace
-from labcheck.domain import assignments
+from pathlib import Path
+
 from labcheck.analysis import JsonLines
-from labcheck.similarity import features, stream, compare, top_k
+from labcheck.domain import assignments
+from labcheck.similarity import compare, features, stream, top_k
 
 
 class SimilarityTests(unittest.TestCase):

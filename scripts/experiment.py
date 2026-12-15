@@ -1,12 +1,15 @@
-import json, os
+import json
+import os
 from pathlib import Path
+
 import mlflow
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+
 from labcheck.analysis import JsonLines
 from labcheck.domain import assignments, digest
+from labcheck.model import SCHEMA, cosine, predict, row, vector
 from labcheck.similarity import compare, stream
-from labcheck.model import row, predict, vector, cosine, SCHEMA
 
 SEED = 42
 
@@ -48,7 +51,7 @@ def train():
     train_ids = [r["submission_id"] for r in origins if r["split"] == "train"]
     tf = TfidfVectorizer(analyzer=str.split, lowercase=False)
     tf.fit([" ".join(fs[k].tokens) for k in train_ids])
-    idf = dict(zip(tf.get_feature_names_out().tolist(), tf.idf_.tolist()))
+    idf = dict(zip(tf.get_feature_names_out().tolist(), tf.idf_.tolist(), strict=True))
     vec = {k: vector(f, idf) for k, f in fs.items()}
     records = []
     for p in lines("pairs"):

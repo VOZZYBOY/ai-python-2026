@@ -1,10 +1,20 @@
 """Потоковый разбор и индекс. На каждую запись — одно сравнение с предыдущей допустимой."""
 
+import cProfile
+import gc
+import json
+import platform
+import pstats
+import random
+import statistics
+import tempfile
+import time
+import tracemalloc
 from pathlib import Path
+
 from labcheck.analysis import JsonLines
-from labcheck.similarity import stream, compare, eligible
 from labcheck.domain import assignments
-import gc, json, random, statistics, platform, time, tracemalloc, cProfile, pstats, tempfile
+from labcheck.similarity import compare, eligible, stream
 
 
 def run(path):

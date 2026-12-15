@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from textwrap import indent
+
 from labcheck.domain import assignments
 
 BODIES = [
@@ -101,7 +102,9 @@ def build():
                         )
                     )
 
-                def pair(a, j, b, relation=False, template=False):
+                def pair(
+                    a, j, b, relation=False, template=False, i=i, key=key, split=split
+                ):
                     pairs.append(
                         dict(
                             left=f"f{i:02}-{a}",

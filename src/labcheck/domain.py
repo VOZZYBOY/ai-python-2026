@@ -1,11 +1,12 @@
 """Неизменяемые входные данные. Никакого выполнения присланного кода."""
 
-import json
 import hashlib
+import json
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable, Protocol
+from typing import Protocol
 
 
 def digest(value: object) -> str:

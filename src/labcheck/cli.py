@@ -1,9 +1,10 @@
 import argparse
-from dataclasses import asdict
-from .analysis import JsonLines, config, analyze, Context, registry
 import json
+from dataclasses import asdict
 from pathlib import Path
-from .domain import ingest, assignments, Memory
+
+from .analysis import Context, JsonLines, analyze, config, registry
+from .domain import Memory, assignments, ingest
 
 
 def main() -> None:

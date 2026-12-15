@@ -1,11 +1,17 @@
-import sqlite3, json
+import json
+import sqlite3
 from dataclasses import asdict
 from uuid import uuid4
-from .domain import Submission, conflict, parse, Problem
+
+from .domain import Problem, Submission, conflict, parse
 from .runner import AnalysisJob, now
 
 SCHEMA = """
 PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS decisions(
+ decision_id TEXT PRIMARY KEY,report_id TEXT NOT NULL REFERENCES reports, teacher_id TEXT NOT NULL,
+ outcome TEXT NOT NULL CHECK(outcome IN ('no_issue','needs_clarification','policy_violation')),
+ rationale TEXT NOT NULL,created_at TEXT NOT NULL,feedback TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS submissions(
  id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, raw TEXT NOT NULL,
  owner TEXT NOT NULL, assignment TEXT NOT NULL);

@@ -1,9 +1,14 @@
+import asyncio
+import json
+import tempfile
+import unittest
 from dataclasses import replace
 from pathlib import Path
-import asyncio, json, unittest, tempfile
+
 from fastapi.testclient import TestClient
-from labcheck.api import create_app
+
 from labcheck.analysis import Requirements
+from labcheck.api import create_app
 from labcheck.reliability import Policy
 from scripts.diagnostics import summary
 from tests.test_api import fixture, wait
@@ -37,7 +42,7 @@ class ReliabilityTests(unittest.TestCase):
             with self.subTest(point=point):
                 self.path = self.path.parent / point
 
-                def crash(stage):
+                def crash(stage, point=point):
                     if stage == point:
                         raise RuntimeError("simulated crash")
 

@@ -1,8 +1,10 @@
 """Переносимый артефакт без pickle. Применение фиксированных IDF и весов логистической регрессии."""
 
-import json, math
+import json
+import math
 from collections import Counter
 from pathlib import Path
+
 from .domain import digest
 from .similarity import Features
 

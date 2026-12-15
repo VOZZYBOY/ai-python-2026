@@ -1,7 +1,8 @@
 import json
 import unittest
 from pathlib import Path
-from labcheck.domain import Memory, assignments, parse, ingest, Problem
+
+from labcheck.domain import Memory, Problem, assignments, ingest, parse
 
 
 class ImportTests(unittest.TestCase):

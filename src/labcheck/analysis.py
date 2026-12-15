@@ -1,7 +1,9 @@
+import json
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Iterable, Iterator, Protocol, Callable
-import json
+from typing import Protocol
+
 from .domain import Assignment, Submission, digest, parse
 
 

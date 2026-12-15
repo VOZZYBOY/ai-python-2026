@@ -1,8 +1,10 @@
+import ast
 from dataclasses import replace
-from .analysis import Requirements, Context, AnalysisReport
+
+from .analysis import AnalysisReport, Context, Requirements
 from .domain import Submission
-from .model import vector, cosine, predict, row
-from .similarity import compare, features, eligible
+from .model import cosine, predict, row, vector
+from .similarity import compare, eligible, features
 
 
 class ModelAdapter:
@@ -14,6 +16,11 @@ class ModelAdapter:
         a = features(s, c.assignment)
         if a.error:
             raise ValueError(a.error)
+        if a.tokens:
+            try:
+                ast.parse(s.code)
+            except (SyntaxError, ValueError, RecursionError) as exc:
+                raise ValueError("invalid_code") from exc
         vec = vector(a, self.model["idf"])
         pairs = []
         for ref in c.references:

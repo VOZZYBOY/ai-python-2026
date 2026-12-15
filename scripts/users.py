@@ -1,6 +1,7 @@
 """Одноразовая локальная конфигурация. Вывод передаётся процессу API через окружение."""
 
-import json, secrets
+import json
+import secrets
 
 if __name__ == "__main__":
     users = [

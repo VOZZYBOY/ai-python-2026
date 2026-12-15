@@ -4,8 +4,9 @@ import asyncio
 import json
 import logging
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, replace
-from typing import Callable
+
 from .analysis import AnalysisReport, Requirements
 
 log = logging.getLogger("labcheck.events")
@@ -35,7 +36,7 @@ def validate(report, name, s, c):
     ) != (s.submission_id, name, c.config_hash):
         raise ValueError("invalid_response")
     if (
-        type(report.review_required) != bool
+        type(report.review_required) is not bool
         or not isinstance(report.similarity, list)
         or not isinstance(report.rubric_feedback, list)
     ):
@@ -150,7 +151,7 @@ class Service:
                     }
                     else "invalid_response"
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001 — изолируем сбой внешнего адаптера
                 code = "adapter_error"
             else:
                 self.hook("before_commit")

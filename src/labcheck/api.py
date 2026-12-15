@@ -1,20 +1,23 @@
 """HTTP-адаптер. Один процесс владеет очередью и соединением SQLite."""
 
-import json, os
+import json
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
-from fastapi import FastAPI, Depends, Header, HTTPException, Request
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, ConfigDict
-from .domain import Problem, parse, assignments
+from pydantic import BaseModel, ConfigDict, Field
+
 from .analysis import Context, config, registry
+from .domain import Problem, assignments, digest, parse
 from .inference import ModelAdapter
 from .model import load_model
+from .reliability import Policy, Service
+from .review import register_review
 from .runner import Scheduler
 from .store import Store
-from .reliability import Policy, Service
-from .domain import digest
-from pathlib import Path
 
 
 class Launch(BaseModel):
@@ -117,7 +120,7 @@ def create_app(
         try:
             payload = await request.json()
         except (ValueError, UnicodeError):
-            raise HTTPException(400, "invalid_json")
+            raise HTTPException(400, "invalid_json") from None
         if not isinstance(payload, dict):
             raise HTTPException(422, "schema")
         s = check(parse(payload), user)
@@ -163,4 +166,5 @@ def create_app(
                 ]
         return rows
 
+    register_review(app, principal, visible)
     return app

@@ -1,8 +1,13 @@
-import asyncio, time, json, platform, statistics
+import asyncio
+import json
+import platform
+import statistics
+import time
 from pathlib import Path
-from labcheck.runner import Scheduler
-from labcheck.analysis import Requirements, JsonLines, Context, config
+
+from labcheck.analysis import Context, JsonLines, Requirements, config
 from labcheck.domain import assignments
+from labcheck.runner import Scheduler
 
 
 async def measure(limit):

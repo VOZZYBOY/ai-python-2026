@@ -1,0 +1,33 @@
+python -m unittest discover -v
+
+test_extensions (tests.test_analysis.Contract.test_extensions)
+test_new_template (tests.test_analysis.Contract.test_new_template)
+test_reports (tests.test_analysis.Contract.test_reports)
+test_resource_and_error (tests.test_analysis.Contract.test_resource_and_error)
+test_sources (tests.test_analysis.Contract.test_sources)
+test_cancel_and_overflow (tests.test_api.ApiTests.test_cancel_and_overflow)
+test_permissions_restart (tests.test_api.ApiTests.test_permissions_restart)
+test_rollback_and_contract (tests.test_api.ApiTests.test_rollback_and_contract)
+test_input_preserved (tests.test_import.ImportTests.test_input_preserved)
+test_invalid (tests.test_import.ImportTests.test_invalid)
+test_mixed (tests.test_import.ImportTests.test_mixed)
+test_bad_schema_and_artifact (tests.test_model.ExperimentTests.test_bad_schema_and_artifact)
+test_repeatable (tests.test_model.ExperimentTests.test_repeatable)
+test_crash_windows (tests.test_reliability.ReliabilityTests.test_crash_windows)
+test_failed_new_key (tests.test_reliability.ReliabilityTests.test_failed_new_key)
+test_invalid_model_output (tests.test_reliability.ReliabilityTests.test_invalid_model_output)
+test_permanent (tests.test_reliability.ReliabilityTests.test_permanent)
+test_timeout (tests.test_reliability.ReliabilityTests.test_timeout)
+test_transient_then_success (tests.test_reliability.ReliabilityTests.test_transient_then_success)
+test_unavailable_and_log (tests.test_reliability.ReliabilityTests.test_unavailable_and_log)
+test_decisions (tests.test_review.ReviewTests.test_decisions)
+test_bounds_and_cancel (tests.test_runner.RunnerTests.test_bounds_and_cancel)
+test_timeout_and_error (tests.test_runner.RunnerTests.test_timeout_and_error)
+test_filter (tests.test_similarity.SimilarityTests.test_filter)
+test_missing (tests.test_similarity.SimilarityTests.test_missing)
+test_splits_and_evidence (tests.test_similarity.SimilarityTests.test_splits_and_evidence)
+test_variants (tests.test_similarity.SimilarityTests.test_variants)
+
+Ran 27 tests in 16.800s
+
+OK

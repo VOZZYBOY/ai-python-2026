@@ -1,0 +1,403 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabCheck · Лабораторные работы 1–4</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152a42;--muted:#526578;--teal:#087466;--line:#d6e0eb;--lilac:#dae6ff;--orange:#ffc776;scroll-padding-top:96px}
+body{margin:0;color:var(--ink);font:17px/1.57 "Avenir Next",system-ui,sans-serif;background:#fbfcff}
+main,nav,header,footer{width:min(1120px,90%);margin:auto}
+a{color:#095d83;text-underline-offset:.18em;text-decoration-thickness:1px}
+header,nav,footer,.switch,.sampleTop{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:24px 0;font-weight:600;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-1px;color:var(--ink);text-decoration:none}
+.lead{display:grid;grid-template-columns:1fr 1.04fr;gap:6%;align-items:center;padding:44px 0 52px}
+h1,h2,h3,h4{line-height:1.14;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(44px,4.65vw,68px);font-weight:740}
+h2{font-size:clamp(30px,3vw,44px);margin-bottom:24px}
+h2 span{color:var(--teal);margin-right:.25em}
+.lead p{color:var(--muted);font-size:19px;max-width:40ch;margin:20px 0}
+small{color:var(--muted);font-size:14px}
+.sample{background:var(--ink);color:white;border-radius:20px;padding:27px 30px;box-shadow:0 10px 0 var(--lilac)}
+.sampleTop{font-size:15px;margin-bottom:17px;color:#c1d5f4}
+.sampleTop b{font-weight:600;color:var(--orange)}
+.code{font:clamp(12px,1.25vw,16px)/1.95 Menlo,Consolas,monospace;white-space:pre}
+.code em{color:#9eafc8;font-style:normal;margin-right:22px;user-select:none}
+.code mark{background:#ffc776;color:#2d2410;padding:2px 4px;border-radius:4px}
+.switch{margin-top:20px;padding-top:18px;border-top:1px solid #3c526d;font-size:14px}
+button{font:inherit;border:0;border-radius:8px;color:var(--ink);background:var(--lilac);padding:7px 13px;cursor:pointer;font-weight:650}
+button:hover{background:white}
+button:focus-visible,a:focus-visible{outline:3px solid #e68e21;outline-offset:4px}
+.track{position:sticky;top:0;background:#fbfcfff9;z-index:10;border-block:1px solid var(--line)}
+nav{font-size:15px;overflow-x:auto}
+nav a{text-decoration:none;white-space:nowrap;color:var(--ink);padding:17px 0 14px;border-bottom:3px solid transparent;font-weight:600}
+nav a:hover,nav a.active{border-color:var(--teal);color:var(--teal)}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:38px 0 6px}
+figure{margin:0}
+figure h3{font-size:22px;margin:0 0 20px}
+.row{display:grid;grid-template-columns:124px 1fr 55px;gap:12px;align-items:center;font-size:15px;margin-bottom:13px;font-variant-numeric:tabular-nums}
+.row>div{background:#e6edf4;border-radius:3px;overflow:hidden}
+.row b{text-align:right}
+i{background:#6987bb;height:12px;display:block}
+.row:first-of-type i,figure:last-child .row:last-child i{background:var(--teal)}
+figure:last-child .row:first-of-type i{background:#6987bb}
+.note{font-size:15px;color:var(--muted);margin:15px 0 45px}
+section{max-width:930px;margin:0 auto;border-top:1px solid var(--line);padding:52px 0}
+section h2~h2{font-size:27px;margin:36px 0 14px}
+section h3{font-size:22px;margin:26px 0 10px}
+section p,section li{max-width:78ch;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+.scroll{overflow:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 11px;vertical-align:top}
+th{background:#eaf0fa}
+pre{background:#eaf0fa;padding:20px;border-radius:10px;overflow:auto}
+code{font-family:Menlo,monospace;font-size:.86em}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+@media(max-width:850px){.overview,.lead{grid-template-columns:1fr;gap:32px}.lead{padding:18px 0 42px}.lead p{max-width:60ch}.sample{padding:20px}.sampleTop,.switch{font-size:13px}.code{font-size:clamp(11px,2.5vw,16px)}header{font-size:12px}.row{grid-template-columns:100px 1fr 48px;font-size:14px}.code em{margin-right:9px}section{padding:32px 0}nav{font-size:14px}.switch{gap:6px}.switch button{padding:6px 8px}body{font-size:16px}}
+@media print{.track,button,footer{display:none}.lead{grid-template-columns:1fr 1fr}body{font-size:11pt;background:white}section{page-break-before:always;border:0;padding:0}main,header{width:100%}h1{font-size:28pt}h2,h3{break-after:avoid}th,td{font-size:9pt;padding:6px}tr,pre{break-inside:avoid}pre{white-space:pre-wrap}.scroll{overflow:visible}*{print-color-adjust:exact}}
+</style>
+<header id="start"><a class="logo" href="#start"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087466"/><path d="M8 10h15m-15 7h9m-9 7h5m5-2 4 4 7-10" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LabCheck</a><span>AI и MLOps · Основной уровень</span></header>
+<main><div class="lead"><div><h1>Проверка лабораторных работ</h1><p>От приёма кода до решения преподавателя. Четыре лабораторные на примере сервиса онлайн-школы.</p><small>Python 3.11 &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite &nbsp; / &nbsp; MLflow</small></div>
+<div class="sample"><div class="sampleTop"><span id="which">Сдача s01</span><b>Сходство по модели 0,803</b></div><div class="code" id="source" aria-live="polite"></div>
+<div class="switch"><span>Выделено переименование</span><button id="swap">Показать s02</button></div></div></div></main>
+<div class="track"><nav><a href="#lab1">01 &nbsp; Приём</a><a href="#lab2">02 &nbsp; Сходство</a><a href="#lab3">03 &nbsp; Обработка</a><a href="#lab4">04 &nbsp; Релиз</a><a href="docs/DEFENSE.md">План защиты</a></nav></div>
+<main><div class="overview"><figure><h3>F1 на тестовой выборке</h3><div class="row"><span>Триграммы</span><div><i style="width:80.00%"></i></div><b>0,8</b></div><div class="row"><span>TF-IDF</span><div><i style="width:69.60%"></i></div><b>0,696</b></div><div class="row"><span>Регрессия</span><div><i style="width:75.00%"></i></div><b>0,75</b></div></figure><figure><h3>Время на 20 заданий, с</h3><div class="row"><span>Один поток</span><div><i style="width:90.93%"></i></div><b>0,682</b></div><div class="row"><span>Три потока</span><div><i style="width:32.13%"></i></div><b>0,241</b></div></figure></div><p class="note">Качество оценено на 52 синтетических парах. Время измерено отдельно на заглушке с задержкой 30 мс.</p><section id="lab1"><h2><span>01</span> Приём и расширяемость</h2><p>Цель работы — отделить проверку сдачи от аналитики, чтобы смена модели не требовала переделывать импорт.</p>
+<h2>Что реализовано</h2>
+<ol>
+<li>Этап А. Одна строка JSONL описывает одну версию. Код и пояснение сохраняются без изменений. Для сравнения версий вычисляется SHA-256 канонического JSON с сортировкой ключей. Повторное получение той же версии возвращает существующий объект. Конфликт оставляет прежнюю запись.</li>
+<li>Этап Б. Источники в памяти и в файле реализуют итерацию. Файлом владеет генератор с <code>with</code>. Реестр фабрик по имени выбирает анализатор. Контракт <code>Protocol</code> описывает нужную операцию без обязательного наследования от общего класса. Контекст передаёт задание и конфигурацию. В отчёт входит хеш обеих частей.</li>
+<li>Проверка длины считает непустые строки, проверка шаблона возвращает исходные номера строк с единицы. Локальные критерии проверяют наличие пояснения и кода вне шаблона. Режимы ML и LLM на этом этапе детерминированы. В <a href="data/config.json">конфигурации</a> зафиксированы версии признаков и шаблона заглушки.</li>
+</ol>
+<h2>Проверка и результат</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Наблюдение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>labcheck import data/submissions.jsonl --manifest manifest.json</code></td>
+<td>3 записи, 3 хеша, ошибок нет</td>
+</tr>
+<tr>
+<td><code>labcheck import data/invalid_submissions.jsonl</code></td>
+<td>7 ошибок, включая время без зоны и неверный тип used</td>
+</tr>
+<tr>
+<td><code>labcheck import data/mixed.jsonl</code></td>
+<td>Строка 3 повреждена, 4 конфликтует, 5 принята</td>
+</tr>
+<tr>
+<td><code>python -m unittest tests.test_import tests.test_analysis -v</code></td>
+<td>Проверены неизменность данных, отказ анализатора, закрытие файла и расширение реестра</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для s01 получены 2 строки текста и 7 строк кода. Строки 1–2 входят в разрешённую заготовку. Оценка за длину не назначается. <a href="results/manifest.json">Пример манифеста</a>.</p>
+<h2>Границы и защита</h2>
+<p>В предоставленной папке были четыре PDF. Отдельная памятка и исходные JSON-файлы отсутствовали. Принятый формат показан в <a href="data/submission.json">образце</a>. Все его поля обязательны. Аннотации сами по себе не проверяют входной JSON, поэтому parser явно проверяет ключи, типы, зону и описание при used=true. Ошибки содержат code, field и message. Импорт обрабатывает их построчно. Память репозитория ограничена одним запуском команды.</p>
+<p>В <code>test_extensions</code> показано добавление критерия декларации через фабрику. На обычном входе пустое описание при used=true отсекается ещё до запуска анализатора. Проверка наличия текста не гарантирует правильность решения.</p></section><section id="lab2"><h2><span>02</span> Сходство и качество</h2><p>На тестовых парах максимальный F1 у Jaccard по токенам. Добавление классификатора не улучшило результат. Это эксперимент на искусственных преобразованиях, переносить цифры на работы студентов нельзя.</p>
+<h2>Этап А · Происхождение и признаки</h2>
+<p><a href="scripts/corpus.py">Генератор</a> строит 24 семейства по двум заданиям. В каждом есть оригинал, копия, изменение оформления и переименование. Ещё шесть сдач содержат только заголовок. В <a href="data/origins.jsonl">происхождении</a> указаны семейство, источник и вариант. В <a href="data/pairs.jsonl">разметке</a> 12 пар отмечены template_only. Метка derivation_relation отражает способ получения варианта. Декларация в признаки не входит.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th style="text-align: right;">Семейства</th>
+<th style="text-align: right;">Сдачи</th>
+<th style="text-align: right;">Пары</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">100</td>
+<td>Словарь, IDF и веса</td>
+</tr>
+<tr>
+<td>dev</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">52</td>
+<td>Выбор порогов</td>
+</tr>
+<tr>
+<td>test</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">52</td>
+<td>Однократная итоговая оценка</td>
+</tr>
+</tbody>
+</table></div>
+<p>Итератор читает JSONL по строкам. Из потока tokenize удаляются комментарии, служебные токены и точные строки разрешённой заготовки. Для каждой уникальной тройки сохраняется первый диапазон строк. Jaccard равен числу общих троек, делённому на размер объединения. Если объединение пусто, значение отсутствует. Сравниваются только разные студенты одного задания. Версии одного студента друг с другом не сравниваются.</p>
+<h2>Этап Б · Эксперимент</h2>
+<p>TF-IDF использует частоты токенов, сглаженный IDF и L2-нормировку. После fit на train словарь фиксирован. Логистическая регрессия получает Jaccard, косинус TF-IDF и отношение меньшей длины к большей. Из train исключены четыре пары без вектора. Параметры liblinear, C = 2, seed = 42. На dev максимизируется F1 по сетке от 0,01 до 1 с шагом 0,01. При равенстве берётся больший порог.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th style="text-align: right;">Порог</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Без оценки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Триграммы</td>
+<td style="text-align: right;">0,20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0,769</td>
+<td style="text-align: right;">0,833</td>
+<td style="text-align: right;"><strong>0,800</strong></td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>TF-IDF</td>
+<td style="text-align: right;">0,49</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0,727</td>
+<td style="text-align: right;">0,667</td>
+<td style="text-align: right;">0,696</td>
+<td style="text-align: right;">7,69%</td>
+</tr>
+<tr>
+<td>Регрессия</td>
+<td style="text-align: right;">0,64</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0,750</td>
+<td style="text-align: right;">0,750</td>
+<td style="text-align: right;">0,750</td>
+<td style="text-align: right;">7,69%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Матрицы и метрики учитывают определённые ответы. При пропуске или превышении порога включается review_required. Для пропусков ручная проверка является предосторожностью. Поскольку охват различается, одной метрики F1 недостаточно для выбора метода.</p>
+<h3>Разбор конкретных пар</h3>
+<ul>
+<li><strong>f18-base и f19-base.</strong> В одном решении отбираются положительные числа, в другом отрицательные. Различие в одном операторе почти не меняет структуру. Классификатор дал 0,933 и ложный сигнал.</li>
+<li><strong>f18-base и f18-rename.</strong> Переименование x в element затронуло сразу несколько троек. Jaccard 0,158 и выход модели 0,590 ниже порогов, хотя происхождение общее.</li>
+<li><strong>f20-base и f20-rename.</strong> При Jaccard 0,222 токеновый метод находит производную, а регрессия с 0,579 пропускает её. Это пример ухудшения после добавления модели.</li>
+<li><strong>f18-empty и f19-base.</strong> Общий заголовок разрешён. После его удаления у первой работы отсутствует вектор. ML отправляет пару на избыточную ручную проверку. Jaccard равен нулю, поскольку во второй работе остались тройки.</li>
+</ul>
+<h2>Профиль нагрузки</h2>
+<p>Python 3.11.15, macOS 13.2.1 arm64, seed 42. Три запуска на размер, медианы perf_counter и tracemalloc. Время включает чтение, проверку, построение полного индекса и сравнение с предыдущей сдачей того же задания. Создание файла и обучение исключены. Пиковая память относится к аллокациям Python.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Записей</th>
+<th style="text-align: right;">Время, с</th>
+<th style="text-align: right;">Пик, МиБ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0,188</td>
+<td style="text-align: right;">0,325</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 000</td>
+<td style="text-align: right;">1,241</td>
+<td style="text-align: right;">3,037</td>
+</tr>
+<tr>
+<td style="text-align: right;">5 000</td>
+<td style="text-align: right;">7,154</td>
+<td style="text-align: right;">14,900</td>
+</tr>
+</tbody>
+</table></div>
+<p>Больше всего времени внутри извлечения признаков занимает токенизация. Память растёт вместе с суммарным числом токенов и уникальных троек в индексе. Полный перебор всех пар потребовал бы квадратичного числа сравнений.</p>
+<p><a href="README.md">Команды воспроизведения</a> · <a href="results/scaling.json">Все прогоны</a> · <a href="results/profile.txt">Профиль</a> · <a href="results/metrics.json">Метрики</a> · <a href="results/predictions.jsonl">Прогнозы и строки</a> · <a href="results/mlflow.json">MLflow</a></p>
+<p>Для защиты добавьте точную строку в template файла assignments.json в отдельной копии. Повторите извлечение и обучение. Изменятся состав троек, хеш каталога и идентификатор запуска. Порог старой модели требует повторной проверки.</p></section><section id="lab3"><h2><span>03</span> Конкурентная обработка и состояние</h2><h2>Этап А · Исполнение</h2>
+<p>Постановка и выполнение разделены. В одном процессе asyncio поддерживает до трёх активных задач и двадцати ожидающих. Размер модельного пакета равен единице. Для синхронных анализаторов используется ограниченный ThreadPoolExecutor. Ошибка изолирована в пределах задания. Переполнение очереди возвращает HTTP 429, сдача сохраняется.</p>
+<p>Отмена ожидающего задания удаляет его из очереди. Для активного вызывается Task.cancel. CancelledError доходит до планировщика. Лимит времени одной попытки по умолчанию 5 с. Уже выполняющийся синхронный вызов в потоке нельзя принудительно остановить. Он завершится без публикации позднего результата. При закрытии процесс дожидается потоков. Для демонстрации зависания используется отменяемый асинхронный адаптер.</p>
+<h3>Измерения</h3>
+<p>На каждом прогоне обрабатываются 20 одинаковых входов. Заглушка ждёт 30 мс и проверяет наличие текста и решения. Замер включает постановку и ожидание завершения, исключает сеть, БД и закрытие пула. Python 3.11.15, macOS arm64. Показаны медианы трёх прогонов.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Одновременно</th>
+<th style="text-align: right;">Время, с</th>
+<th style="text-align: right;">Заданий/с</th>
+<th style="text-align: right;">Ошибок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,682</td>
+<td style="text-align: right;">29,31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0,241</td>
+<td style="text-align: right;">82,86</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Выигрыш в 2,83 раза объясняется перекрытием ожидания. Для вычислений на Python такой выигрыш не гарантирован. <a href="results/jobs.json">Все замеры</a>.</p>
+<h2>Этап Б · Состояние и доступ</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST /submissions</td>
+<td>Проверка роли и владельца, неизменяемая версия сдачи</td>
+</tr>
+<tr>
+<td>POST /submissions/{id}/analysis</td>
+<td>HTTP 202 и job_id. В теле idempotency_key и analyzer_id из ml, baseline, stub</td>
+</tr>
+<tr>
+<td>GET /jobs/{id}</td>
+<td>Статус, номер попытки, версия модели, идентификатор запуска MLflow</td>
+</tr>
+<tr>
+<td>POST /jobs/{id}/cancel</td>
+<td>Запрос отмены до старта или во время выполнения</td>
+</tr>
+<tr>
+<td>GET /submissions/{id}/reports</td>
+<td>Отчёты с учётом роли</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ключ операции связывает хеш сдачи, анализатор и конфигурацию. Повтор возвращает прежний job, изменение нагрузки даёт 409. Для новой попытки после окончательной ошибки нужен новый ключ. Список кандидатов фиксируется при постановке. Назначенный преподаватель видит основания сравнения. В студенческом ответе исключены идентификаторы и строки других работ.</p>
+<p>Переходы идут из queued в running и затем в succeeded, failed, timed_out или cancelled. Допускается отмена из queued. В одной транзакции вставляется отчёт и меняется статус. Ограничение UNIQUE(job_id) исключает второй результат. В теге lab-3 прерванные попытки при запуске отмечаются failed с кодом interrupted. В ЛР 4 добавлено восстановление.</p>
+<h2>Проверка</h2>
+<pre><code class="language-bash">python -m unittest tests.test_runner tests.test_api -v
+python scripts/bench_jobs.py
+</code></pre>
+<p>Контрольная точка после трёх стартов удерживается событием. Из 20 заданий одно отменяется в очереди и одно во время работы. Тесты также моделируют тайм-аут, ошибку адаптера, конфликт ключа, откат через SQLite-триггер и чтение из повторно открытой базы. Для отказа в доступе к чужому объекту используется 404.</p>
+<p><strong>Ограничения.</strong> Один процесс, SQLite на локальном диске, тестовые роли. Короткие операции SQLite выполняются последовательно. Сканирование всех предыдущих сдач при большом числе кандидатов потребует отдельного индекса.</p></section><section id="lab4"><h2><span>04</span> Надёжность и релиз</h2><p>Цель — сохранить историю при повторной доставке и отделить рекомендацию алгоритма от решения преподавателя.</p>
+<h2>Этап А · Отказы и восстановление</h2>
+<p>Один процесс API владеет SQLite и планировщиком. При старте сервис ищет незавершённые задания. Контрольные точки внедряются через crash_hook и прерывают обработчик. После этого тест закрывает приложение и открывает ту же БД заново. Это имитация прерывания на границе транзакции.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Политика</th>
+<th>Проверенный результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сбой после вычисления до commit</td>
+<td>Записать interrupted для незавершённой попытки, повторить с сохранёнными кандидатами</td>
+<td>2 попытки, 1 отчёт</td>
+</tr>
+<tr>
+<td>Сбой сразу после commit</td>
+<td>Результат уже сохранён, повтор ключа возвращает прежний job</td>
+<td>1 попытка, 1 отчёт</td>
+</tr>
+<tr>
+<td>Временная недоступность</td>
+<td>Повторить обращение к адаптеру в пределах лимита</td>
+<td>При восстановлении со второго вызова сохранён результат ML</td>
+</tr>
+<tr>
+<td>Нет файла модели</td>
+<td>Исчерпать лимит и показать причину</td>
+<td>3 попытки, фактический анализатор baseline, review_required включён</td>
+</tr>
+<tr>
+<td>Тайм-аут</td>
+<td>Ограничить каждую попытку и число обращений</td>
+<td>После 3 попыток timed_out</td>
+</tr>
+<tr>
+<td>Ошибка разбора кода</td>
+<td>Завершить с invalid_code</td>
+<td>1 попытка, без отчёта</td>
+</tr>
+<tr>
+<td>Невалидный ответ или ссылка за пределами кода</td>
+<td>Не принимать ответ модели</td>
+<td>baseline, invalid_response либо invalid_evidence</td>
+</tr>
+<tr>
+<td>Вход длиннее 20 000 символов</td>
+<td>Не передавать модели</td>
+<td>insufficient_evidence, ручная проверка</td>
+</tr>
+<tr>
+<td>Старая версия либо другая схема признаков</td>
+<td>Отказаться от артефакта</td>
+<td>stale_artifact либо incompatible_schema</td>
+</tr>
+</tbody>
+</table></div>
+<p>Повторяются только timeout и unavailable. Лимит max_attempts равен 3 с учётом первого вызова. Задержка после попытки n равна 0,05 × 2^(n−1) плюс равномерная добавка от 0 до 0,02 с. Генератор можно заменить в тесте. Если файл отсутствует при запуске, модель нужно вернуть на диск и перезапустить API. Тайм-аут не подтверждает остановку внешней операции. Единственность публикации обеспечивает транзакция и уникальный job_id в reports.</p>
+<p>Журнал выводится в stderr в формате JSON. correlation_id совпадает с job_id. В журнал попадают номер попытки, статус, длительность, код ошибки и версия анализатора. Сырые исключения, токены и тексты сдач в него не включаются. Сводка показывает количество заданий по статусам, число повторов и суммарное время попыток. При параллельной работе сумма длительностей может превышать время по часам.</p>
+<h2>Этап Б · Ручное решение</h2>
+<p>В <a href="results/demo.txt">демонстрации</a> у s01 и s02 совпали фрагменты в строках 3–7. Общие строки 1–2 разрешены. Выход регрессии 0,803 превысил порог 0,64. Перед записью преподавательского решения история пуста. В учебном сценарии преподаватель сначала запрашивает пояснение, затем снимает вопрос. Сохраняются обе записи. Видимый студенту комментарий передаётся отдельным полем feedback. Внутреннее обоснование rationale и teacher_id остаются в преподавательской части.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Операция</th>
+<th>Права и результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST /reports/{id}/decisions</td>
+<td>Преподаватель своего задания. Исходы no_issue, needs_clarification, policy_violation. Последний требует непустого rationale</td>
+</tr>
+<tr>
+<td>GET /reports/{id}/decisions</td>
+<td>Вся история назначенному преподавателю. Владельцу доступны исход, дата и открытая обратная связь</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Сравнение с ЛР 2</h3>
+<p>На тех же 52 тестовых парах адаптер релиза воспроизвёл исходные оценки и сигналы всех пар. F1 регрессии остался <strong>0,750</strong>, четыре ответа без числовой оценки. <a href="results/regression.json">Повторная проверка</a> сравнивает пары с зафиксированной моделью и словарём. При изменении шаблона возможна регрессия из-за другого состава признаков. Поэтому проверяется хеш каталога. Смена разметки, метода или корпуса требует нового эксперимента.</p>
+<h3>Команды проверки</h3>
+<pre><code class="language-bash">python -m unittest tests.test_reliability tests.test_review tests.test_model -v
+python scripts/regression.py
+python scripts/demo.py --example --db sample.sqlite
+LAB_DB=sample.sqlite python scripts/diagnostics.py
+</code></pre>
+<p>Для повторного показа выберите новое имя файла или опустите --db. <a href="docs/ARCHITECTURE.md">Схема и переходы</a> · <a href="docs/REPRODUCIBILITY.md">Проверка релиза</a> · <a href="docs/LIMITATIONS.md">Ограничения</a></p></section></main><footer><a href="README.md">Установка</a><a href="AI_USAGE.md">Использование ИИ</a><a href="docs/REPRODUCIBILITY.md">Проверка релиза</a><a href="#start">Наверх ↑</a></footer><script>
+const versions=["# Практикум\ndef solve(values):\n    total = 0\n    for x in values:\n        if x > 0:\n            total += x\n    return total\n", "# Практикум\ndef solve(values):\n    acc = 0\n    for x in values:\n        if x > 0:\n            acc += x\n    return acc\n"];
+let v=0;
+const show=()=>{document.getElementById('which').textContent='Сдача s0'+(v+1);
+document.getElementById('swap').textContent='Показать s0'+(2-v);
+const target=document.getElementById('source');target.replaceChildren();
+versions[v].trimEnd().split('\n').forEach((line,i)=>{
+let el=document.createElement('div'),num=document.createElement('em');num.textContent=String(i+1);el.append(num);
+line.split(/(total|acc)/).forEach(part=>{if(part==='total'||part==='acc'){let mark=document.createElement('mark');mark.textContent=part;el.append(mark)}else el.append(part)});
+target.append(el)})};
+document.getElementById('swap').onclick=()=>{v=1-v;show()};show();
+function updateNav(){let active=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<145).pop();
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',!!active&&a.hash==='#'+active.id))}
+addEventListener('scroll',updateNav,{passive:true});updateNav();
+</script></html>
