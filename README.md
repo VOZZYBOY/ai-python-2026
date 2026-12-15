@@ -36,3 +36,15 @@ python scripts/bench_features.py
 ```
 
 Каждое обучение создаёт свой run_id и обновляет модель, прогнозы и метрики. [Отчёт по ЛР 2](docs/LAB_2.md)
+
+## ЛР 3 · FastAPI и SQLite
+
+В первом терминале запустите MLflow по инструкции выше. Во втором активируйте то же окружение и запустите один процесс API.
+
+```bash
+export LAB_USERS="$(python scripts/users.py)"
+export LAB_DB="$PWD/labcheck.sqlite"
+uvicorn labcheck.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+[Интерфейс API](http://127.0.0.1:8000/docs) · [Отчёт по ЛР 3](docs/LAB_3.md). Для локальной проверки заголовок Authorization имеет вид Bearer и через пробел ключ из LAB_USERS соответствующей роли. Ключи создаются при запуске. Без конфигурации пользователи не авторизованы.
