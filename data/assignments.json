@@ -1,0 +1,12 @@
+[
+  {
+    "assignment_id": "numbers",
+    "description": "Обработайте список чисел. Объясните выбранный алгоритм.",
+    "template": ["# Практикум", "def solve(values):"]
+  },
+  {
+    "assignment_id": "words",
+    "description": "Обработайте список слов. Приведите пример результата.",
+    "template": ["# Практикум", "def solve(words):"]
+  }
+]

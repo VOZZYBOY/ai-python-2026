@@ -1,0 +1,23 @@
+[
+  {
+    "submission_id": "s01",
+    "assignment_id": "numbers",
+    "student_id": "student-01",
+    "sha256": "092f166b8cf6b7cefce1b5f691de9c5d8689a7ae414485955c6c8917560064e9",
+    "processing_version": "1.0"
+  },
+  {
+    "submission_id": "s02",
+    "assignment_id": "numbers",
+    "student_id": "student-02",
+    "sha256": "f37b18efd9ddd0b407b2161e51024f31350290bdf4d2ab7fd9a8ce9582b8e568",
+    "processing_version": "1.0"
+  },
+  {
+    "submission_id": "s03",
+    "assignment_id": "words",
+    "student_id": "student-03",
+    "sha256": "5e577b3635aca38c50839afc892b761dafce69ad34eafcf6cfe7cc285b6c8ce7",
+    "processing_version": "1.0"
+  }
+]
