@@ -7,11 +7,14 @@ from fastapi import FastAPI, Depends, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ConfigDict
 from .domain import Problem, parse, assignments
-from .analysis import Context, config, registry, AnalysisReport
+from .analysis import Context, config, registry
 from .inference import ModelAdapter
 from .model import load_model
 from .runner import Scheduler
 from .store import Store
+from .reliability import Policy, Service
+from .domain import digest
+from pathlib import Path
 
 
 class Launch(BaseModel):
@@ -20,12 +23,44 @@ class Launch(BaseModel):
     analyzer_id: Literal["baseline", "ml", "stub"] = "ml"
 
 
-def create_app(path=None, users=None, adapters=None, limits=None):
+def create_app(
+    path=None,
+    users=None,
+    adapters=None,
+    limits=None,
+    policy=None,
+    crash_hook=None,
+    model_path=None,
+):
     users = users if users is not None else json.loads(os.getenv("LAB_USERS", "{}"))
     catalog = assignments()
-    model = load_model()
-    cfg = config() | {"checksum": model["checksum"], "batch_size": 1}
-    factories = registry() | {"ml": lambda: ModelAdapter(model)}
+    policy = policy or Policy()
+    try:
+        model = load_model(model_path or os.getenv("LAB_MODEL", "results/model.json"))
+        if model["catalog_hash"] != digest(
+            json.loads(Path("data/assignments.json").read_text())
+        ):
+            raise ValueError("stale_artifact")
+        make_model = lambda: ModelAdapter(model)
+    except (ValueError, KeyError, OSError) as exc:
+        reason = (
+            str(exc)
+            if str(exc) in ("stale_artifact", "incompatible_schema")
+            else "unavailable"
+        )
+        model = {"checksum": reason}
+
+        def make_model():
+            if reason == "unavailable":
+                raise ConnectionError
+            raise ValueError(reason)
+
+    cfg = config() | {
+        "checksum": model["checksum"],
+        "batch_size": 1,
+        "max_chars": policy.max_chars,
+    }
+    factories = registry() | {"ml": make_model}
     factories.update(adapters or {})
 
     def context(s, refs=()):
@@ -33,20 +68,20 @@ def create_app(path=None, users=None, adapters=None, limits=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        nonlocal db, pool
+        nonlocal db, pool, service
         db = Store(path or os.getenv("LAB_DB", "labcheck.sqlite"))
         pool = Scheduler(**(limits or {}))
         app.state.db = db
         app.state.pool = pool
-        for job in db.pending():
-            db.finish(job["job_id"], "failed", "interrupted")
+        service = Service(db, pool, context, factories, policy, crash_hook)
+        service.recover()
         try:
             yield
         finally:
             await pool.close()
             db.db.close()
 
-    db = pool = None
+    db = pool = service = None
     app = FastAPI(title="LabCheck", version="1.0", lifespan=lifespan)
 
     async def principal(authorization: str = Header("")):
@@ -93,29 +128,6 @@ def create_app(path=None, users=None, adapters=None, limits=None):
         _, new = db.put(s)
         return dict(submission_id=s.submission_id, accepted=new)
 
-    async def execute(jid):
-        job = db.start(jid)
-        s = db.get(job["submission_id"])
-        c = context(s, tuple(db.get(i) for i in json.loads(job["refs"])))
-        try:
-            adapter = factories[job["analyzer_id"]]()
-            report = await pool.invoke(adapter.analyze, s, c)
-            if not isinstance(report, AnalysisReport):
-                raise ValueError("invalid_response")
-            db.finish(jid, "succeeded", report=report)
-        except TimeoutError:
-            db.finish(jid, "timed_out", "timeout")
-        except ConnectionError:
-            db.finish(jid, "failed", "unavailable")
-        except ValueError as exc:
-            db.finish(
-                jid,
-                "failed",
-                "invalid_code" if str(exc) == "invalid_code" else "invalid_response",
-            )
-        except Exception:
-            db.finish(jid, "failed", "adapter_error")
-
     @app.post("/submissions/{sid}/analysis", status_code=202)
     async def launch(sid: str, body: Launch, user=Depends(principal)):
         s = check(db.get(sid), user)
@@ -126,9 +138,7 @@ def create_app(path=None, users=None, adapters=None, limits=None):
         if pool.full:
             raise HTTPException(429, "queue_full")
         jid = db.enqueue(*args, model)["job_id"]
-        pool.submit(
-            jid, lambda: execute(jid), lambda: db.finish(jid, "cancelled", "cancelled")
-        )
+        service.schedule(jid)
         return {"job_id": jid}
 
     @app.get("/jobs/{jid}")
