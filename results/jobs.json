@@ -1,0 +1,54 @@
+{
+  "platform": "macOS-13.2.1-arm64-arm-64bit",
+  "jobs": 20,
+  "delay_ms": 30,
+  "batch_size": 1,
+  "1": {
+    "runs": [
+      {
+        "seconds": 0.69534,
+        "per_second": 28.763,
+        "errors": 0
+      },
+      {
+        "seconds": 0.66527,
+        "per_second": 30.063,
+        "errors": 0
+      },
+      {
+        "seconds": 0.68228,
+        "per_second": 29.313,
+        "errors": 0
+      }
+    ],
+    "median": {
+      "seconds": 0.68228,
+      "per_second": 29.313,
+      "errors": 0
+    }
+  },
+  "3": {
+    "runs": [
+      {
+        "seconds": 0.2424,
+        "per_second": 82.507,
+        "errors": 0
+      },
+      {
+        "seconds": 0.24137,
+        "per_second": 82.859,
+        "errors": 0
+      },
+      {
+        "seconds": 0.23457,
+        "per_second": 85.264,
+        "errors": 0
+      }
+    ],
+    "median": {
+      "seconds": 0.24137,
+      "per_second": 82.859,
+      "errors": 0
+    }
+  }
+}
